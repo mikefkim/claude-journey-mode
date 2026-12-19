@@ -1,0 +1,33 @@
+<!-- ── tab strip ─────────────────────────────────────────────────────────── -->
+<style>
+#app{height:100%;display:flex;flex-direction:column}
+#tabstrip{flex:0 0 auto;display:flex;align-items:flex-end;gap:2px;padding:6px 10px 0;
+  background:var(--side);border-bottom:1px solid #121211;user-select:none}
+.tab{display:flex;align-items:center;gap:8px;height:31px;padding:0 10px 0 11px;min-width:150px;
+  max-width:260px;border-radius:7px 7px 0 0;color:var(--mute);font-size:12.5px;position:relative}
+.tab[hidden]{display:none}
+.tab:hover{background:#232321;color:var(--dim)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--text)}
+.tab .tname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .tfav{width:13px;height:13px;flex:0 0 auto}
+.tab .tclose{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;opacity:0;color:var(--mute)}
+.tab:hover .tclose{opacity:1}
+.tab .tclose:hover{background:#4a4845;color:var(--text)}
+#tabstrip .strip-end{flex:1}
+</style>
+<div id="app">
+  <div id="tabstrip" role="tablist" aria-label="Browser tabs">
+    <button class="tab" role="tab" aria-selected="true" data-tab="home">
+      <span class="tfav" data-asterisk></span>
+      <span class="tname">New session &middot; Claude</span>
+      <span class="tclose" style="visibility:hidden"></span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="journey" hidden>
+      <span class="tfav" data-journeymark="12"></span>
+      <span class="tname" id="journeyTabName">Claude Journey</span>
+      <span class="tclose" title="Close tab" data-closetab>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
+      </span>
+    </button>
+    <div class="strip-end"></div>
+  </div>

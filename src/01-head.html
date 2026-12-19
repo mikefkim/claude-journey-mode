@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Journey Mode</title>
+<meta name="claude:search" content="A prototype of a Claude.ai feature called Claude Journey, shown inside a recreation of the Claude.ai dark interface. It has a welcome screen with a sidebar, a product landing page, and a chat where Claude talks through a first marathon, asking for whatever it still needs in whatever order the conversation goes, and builds an inspectable training model and plan in a side panel. Claude runs the conversation through the sample capability — answering questions about running and races, not only reading answers and wording replies — while every figure stays in code, and a commitment heard in the chat becomes a proposed row the person confirms. The panel carries correctable rows, a plan-against-record chart, run logging and a kilometres/miles toggle.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.17/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.17/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.17/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.0.19/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.0.19/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.0.19/600.css">
+<style>
+/* Design plan: claude.ai dark shell. Warm near-black canvas, one terracotta accent,
+   Source Serif 4 for display/verbatim, Inter for everything else. Flat surfaces, hairline
+   rules, no shadows except the composer. Density close to the real app. */
+:root{
+  --bg:#262624; --side:#1b1b19; --raised:#30302e; --raised-2:#393836;
+  --line:#3b3a37; --line-soft:#302f2d; --line-hard:#4a4845;
+  --text:#f0eee6; --dim:#b7b4aa; --mute:#86837b; --faint:#6a675f;
+  --accent:#d97757; --mark:#d97757; --mark-ink:#221f1c;
+  --green:#6c9a6c; --warn:#c8a95e; --break:#cc7b63;
+  --serif:"Source Serif 4",ui-serif,Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--side);color:var(--text);font-family:var(--sans);
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+input,textarea,select{font:inherit;color:inherit}
+svg{display:block}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#45443f;border-radius:9px}
+::-webkit-scrollbar-track{background:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>

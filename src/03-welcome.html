@@ -1,0 +1,195 @@
+<!-- ── welcome screen ────────────────────────────────────────────────────── -->
+<style>
+#body{flex:1;min-height:0;display:flex}
+#screens{flex:1;min-width:0;position:relative}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:flex}
+#side[hidden]{display:none}
+/* sidebar */
+#side{flex:0 0 253px;height:100%;background:var(--side);display:flex;flex-direction:column;
+  padding:0 8px 8px;user-select:none}
+.side-top{display:flex;align-items:center;gap:6px;height:48px;padding:0 4px}
+.side-top .icobtn{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:var(--dim)}
+.side-top .icobtn:hover{background:#2c2c2a;color:var(--text)}
+.wordmark{font-family:var(--serif);font-size:21.5px;letter-spacing:-.012em;margin:0 2px 0 1px;color:var(--text)}
+.seg{display:flex;align-items:center;gap:2px;margin-left:auto;background:#232321;border-radius:8px;padding:2px}
+.seg button{width:30px;height:26px;border-radius:6px;display:grid;place-items:center;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:#3a3937;color:var(--text)}
+.srow{display:flex;align-items:center;gap:11px;height:35px;padding:0 9px;border-radius:9px;
+  color:var(--dim);font-size:14px;width:100%;text-align:left}
+.srow:hover{background:#2a2a28;color:var(--text)}
+.srow .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow.strong{background:#2f2f2c;color:var(--text);font-weight:500}
+.srow.strong:hover{background:#383835}
+.srow .ico{flex:0 0 18px;color:var(--mute)}
+.srow:hover .ico{color:var(--dim)}
+.scap{font-size:12.5px;color:var(--mute);padding:0 10px;margin:18px 0 5px}
+.side-mid{flex:1;min-height:0;overflow-y:auto;margin-top:6px}
+.side-bot{padding-top:6px}
+.pinrow{position:relative}
+.pinrow .mark{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.pinrow .ext{opacity:0;color:var(--mute);flex:0 0 auto}
+.pinrow:hover .ext{opacity:1}
+.pinrow .dots{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:22px;height:22px;
+  border-radius:6px;display:none;place-items:center;color:var(--dim);background:#343431}
+.pinrow:hover .dots{display:grid}
+.pinrow .dots:hover{background:#45443f;color:var(--text)}
+.pinrow.menuopen .dots{display:grid;background:#45443f}
+.acct{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;width:100%}
+.acct:hover{background:#2a2a28}
+.avatar{width:23px;height:23px;border-radius:50%;background:#3f7a63;color:#eaf3ee;font-size:11px;
+  font-weight:600;display:grid;place-items:center;flex:0 0 auto}
+/* main */
+#home-main{flex:1;min-width:0;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.main-top{height:48px;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;color:var(--mute)}
+.main-top .icobtn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.main-top .icobtn:hover{background:#2f2f2c;color:var(--dim)}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 24px 72px;min-height:0}
+.greet{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.greet .ast{width:40px;height:40px;color:var(--accent)}
+.greet h1{font-family:var(--serif);font-weight:400;font-size:41px;letter-spacing:-.018em;margin:0;color:#faf9f5}
+.composer-wrap{width:100%;max-width:800px}
+.composer{background:var(--raised);border:1px solid #3f3e3b;border-radius:15px;padding:14px 14px 10px;
+  box-shadow:0 2px 14px rgba(0,0,0,.22)}
+.composer:focus-within{border-color:#504e4a}
+.composer textarea{width:100%;background:none;border:none;resize:none;outline:none;color:var(--text);
+  font-size:15px;line-height:1.5;min-height:52px;max-height:200px;font-family:var(--sans)}
+.composer textarea::placeholder{color:#7c7971}
+.crow{display:flex;align-items:center;gap:6px;margin-top:6px}
+.crow .sp{flex:1}
+.cbtn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
+.cbtn:hover{background:#3e3d3a;color:var(--text)}
+.send{width:31px;height:31px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.send:hover{filter:brightness(1.07)}
+.send[disabled]{background:#4a4845;color:#8d8a83;cursor:default;filter:none}
+.underrow{display:flex;align-items:center;max-width:800px;width:100%;margin:11px auto 0;
+  padding:0 4px;color:var(--mute);font-size:13.5px}
+.underrow .pill{display:flex;align-items:center;gap:5px;padding:3px 7px;border-radius:7px}
+.underrow .pill:hover{background:#2f2f2c;color:var(--dim)}
+.underrow .sp{flex:1}
+.underrow .model{display:flex;align-items:center;gap:13px}
+.underrow .model b{font-weight:400;color:var(--dim)}
+.recents-dock{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;
+  display:flex;align-items:center;gap:12px;color:var(--dim);font-size:14.5px}
+.recents-dock .cards{display:flex;align-items:center}
+.recents-dock .card{display:block;width:37px;height:26px;border-radius:4px;border:1px solid #403f3c;background:#2e2e2b;margin-right:-11px}
+.recents-dock .card:nth-child(1){transform:rotate(-8deg)}
+.recents-dock .card:nth-child(2){background:#1f3328;border-color:#2f4a3a;position:relative;z-index:2}
+.recents-dock .card:nth-child(3){transform:rotate(8deg)}
+.recents-dock button{display:flex;align-items:center;gap:11px;padding:5px 9px;border-radius:9px}
+.recents-dock button:hover{background:#2f2f2c}
+/* icon-and-color menu */
+.menu{position:fixed;z-index:60;background:#2f2f2c;border:1px solid var(--line-hard);border-radius:11px;
+  padding:5px;min-width:206px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.menu button.mi{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:7px;
+  color:var(--dim);font-size:13.5px}
+.menu button.mi:hover{background:#3d3c39;color:var(--text)}
+.menu .msep{height:1px;background:var(--line);margin:4px 2px}
+.menu .mcap{font-size:11.5px;color:var(--mute);padding:7px 9px 5px;letter-spacing:.02em}
+.swatches{display:flex;gap:7px;padding:2px 9px 9px}
+.sw{width:25px;height:25px;border-radius:50%;position:relative;border:1.5px solid transparent}
+.sw i{position:absolute;inset:2px;border-radius:50%}
+.sw[aria-pressed="true"]{border-color:#e8e6dc}
+.sw:hover{border-color:#8b8880}
+</style>
+<div id="body">
+  <nav id="side">
+    <div class="side-top">
+      <button class="icobtn" title="Collapse sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg>
+      </button>
+      <span class="wordmark">Claude</span>
+      <span class="seg">
+        <button aria-pressed="true" title="Chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 11.6a8 8 0 0 1-11.6 7.1L4 20l1.3-4.6A8 8 0 1 1 20.5 11.6z"/></svg>
+        </button>
+        <button title="Code">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5"/></svg>
+        </button>
+      </span>
+    </div>
+    <button class="srow strong">
+      <span class="ico" style="color:var(--text)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.2a1.9 1.9 0 0 1 2.7 2.7L12.4 13.7l-3.5.8.8-3.5z"/></svg>
+      </span><span class="lbl">New chat</span>
+    </button>
+    <button class="srow">
+      <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="lbl">Create</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mute)"><path d="M9.5 6l6 6-6 6"/></svg>
+    </button>
+    <div class="side-mid">
+      <div class="scap">Pinned</div>
+      <div class="pinrow">
+        <button class="srow" style="padding-right:30px">
+          <span class="mark" style="background:#d97757;color:#221f1c">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15c2.5-7 5-9 6.5-6.5S12 18 14 18s3-3.5 6-8"/></svg>
+          </span>
+          <span class="lbl">Claude Duet</span>
+          <span class="ext"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></span>
+        </button>
+      </div>
+      <div class="pinrow" id="pinJourney">
+        <button class="srow" style="padding-right:30px" id="openJourneyRow">
+          <span class="mark" data-journeymark="22"></span>
+          <span class="lbl">Claude Journey</span>
+          <span class="ext"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></span>
+        </button>
+        <button class="dots" id="journeyDots" title="More options" aria-haspopup="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>
+        </button>
+      </div>
+      <div class="scap">Recents</div>
+      <button class="srow">
+        <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.6a8 8 0 0 1-11.6 7.1L4 20l1.3-4.6A8 8 0 1 1 20.5 11.6z"/></svg></span>
+        <span class="lbl" id="recentRow">Good New Year’s Resolutions</span>
+      </button>
+      <button class="srow" style="color:var(--mute)"><span class="lbl" style="padding-left:29px">Show all</span></button>
+    </div>
+    <div class="side-bot">
+      <button class="srow"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M6 7.5V5.6a1.6 1.6 0 0 1 1.6-1.6h8.8A1.6 1.6 0 0 1 18 5.6v1.9"/></svg></span><span class="lbl">Projects</span></button>
+      <button class="srow"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="4.5" width="5" height="15" rx="1.3"/><rect x="10" y="4.5" width="5" height="15" rx="1.3"/><path d="M17.3 5.4l3.2 14.1"/></svg></span><span class="lbl">Your library</span></button>
+      <button class="srow"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5l.9 2.1 2.1.9-2.1.9L7 9.5l-.9-2.1L4 6.5l2.1-.9z"/><path d="M4 20V13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7"/><path d="M12 11v9M4 16h16"/></svg></span><span class="lbl">Explore</span></button>
+      <button class="srow"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><span class="lbl">Search</span></button>
+      <button class="acct">
+        <span class="avatar">M</span>
+        <span class="lbl" style="font-size:14px">Mike <span style="color:var(--mute)">&middot; Ultra</span></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mute)"><path d="M7 10l5 5 5-5"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="screens">
+  <div class="screen on" id="screen-home">
+  <main id="home-main">
+    <div class="main-top">
+      <button class="icobtn" title="Claude">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 14.5V10a8 8 0 0 1 16 0v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M9 11.5v1.5M15 11.5v1.5"/></svg>
+      </button>
+    </div>
+    <div class="center">
+      <div class="greet"><span class="ast" data-asterisk></span><h1 id="greeting">What shall we think through?</h1></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="homeInput" rows="2" placeholder="How can I help you today?"></textarea>
+          <div class="crow">
+            <button class="cbtn" title="Add"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <span class="sp"></span>
+            <button class="cbtn" title="Dictate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 10v4M9 7.5v9M12 5v14M15 8.5v7M19 10.5v3"/></svg></button>
+            <button class="cbtn" title="Voice"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+            <button class="send" title="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="underrow">
+          <button class="pill">Project <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></button>
+          <span class="sp"></span>
+          <span class="model"><b>Opus 5.5</b><span>Medium</span><span style="color:var(--dim)">Auto</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="recents-dock">
+      <span class="cards"><i class="card"></i><i class="card"></i><i class="card"></i></span>
+      <button>Recents <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/></svg></button>
+    </div>
+  </main>
+</div>

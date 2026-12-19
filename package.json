@@ -1,0 +1,10 @@
+{
+  "name": "claude-journey-mode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype of Claude Journey Mode inside a recreated claude.ai shell",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "./build.sh && node test/run-all.js"
+  }
+}

@@ -1,0 +1,148 @@
+<!-- ── Journey landing page ──────────────────────────────────────────────── -->
+<style>
+#screen-landing{background:var(--bg);overflow:hidden}
+.landing{position:relative;width:100%;height:100%;overflow-y:auto}
+.lineart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#434240}
+.lwrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,428px);
+  gap:44px;align-items:start;max-width:1210px;margin:0 auto;padding:92px 52px 60px}
+.lmark{display:flex;align-items:center;gap:19px;margin-bottom:34px}
+.lmark .m{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.lmark h1{font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.022em;margin:0;color:#faf9f5}
+.ldesc{font-size:21.5px;line-height:1.54;color:#cbc8bd;max-width:672px;margin:0 0 42px;font-weight:400}
+.lacct{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:17px;margin-bottom:28px}
+.lbtns{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.btn-primary{background:#e9e7dd;color:#1f1e1c;font-size:16px;font-weight:500;padding:13px 30px;border-radius:10px}
+.btn-primary:hover{background:#fff}
+.btn-ghost{border:1px solid #4e4c48;color:var(--dim);font-size:16px;padding:13px 24px;border-radius:10px}
+.btn-ghost:hover{border-color:#6b6963;color:var(--text)}
+.learn{max-width:560px;margin:30px 0 0;border-top:1px solid var(--line-soft);padding-top:22px;display:none}
+.learn.on{display:block}
+.learn h3{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:500}
+.learn p{font-size:15px;line-height:1.6;color:var(--dim);margin:0 0 14px;max-width:520px}
+.learn p b{color:var(--text);font-weight:500}
+/* product visual */
+.visual{background:#1f1f1d;border:1px solid #383734;border-radius:19px;padding:17px;margin-top:6px}
+.visual .vtop{display:flex;align-items:center;gap:10px;padding:2px 2px 15px}
+.visual .vtop .vm{width:27px;height:27px;border-radius:50%;display:grid;place-items:center}
+.visual .vtop .vt{font-family:var(--serif);font-size:15px;color:var(--dim)}
+.visual .vtop .vu{margin-left:auto;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.vcard{background:#282826;border:1px solid #373633;border-radius:13px;padding:14px 15px;margin-bottom:10px}
+.vcard .vh{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:9px}
+.vrow{display:flex;gap:10px;padding:5px 0;font-size:13px;border-top:1px solid #323130}
+.vrow:first-of-type{border-top:none}
+.vrow .vk{color:var(--mute);flex:0 0 118px}
+.vrow .vv{color:var(--dim);flex:1}
+.vrow .vs{color:var(--faint);font-size:11px;align-self:center}
+.vquote{font-family:var(--serif);font-style:italic;font-size:14px;color:#cfccc2;line-height:1.5}
+.vnote{font-size:11px;color:var(--faint);margin-top:6px}
+.vbar{height:4px;border-radius:3px;background:#3a3936;overflow:hidden;margin-top:3px}
+.vbar i{display:block;height:100%;border-radius:3px}
+.sample{font-size:10.5px;color:var(--faint);letter-spacing:.04em;padding:2px 2px 0}
+@media (max-width:980px){.lwrap{grid-template-columns:1fr;padding:60px 30px 50px}}
+</style>
+<div class="screen" id="screen-landing">
+  <div class="landing">
+    <svg class="lineart" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMax slice" fill="none"
+         stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <path d="M-40 840 C 180 836 250 700 330 700 C 410 700 430 790 510 790 C 600 790 610 600 700 600
+               C 790 600 800 690 880 690 C 980 690 1000 430 1120 430 C 1230 430 1260 520 1460 470" opacity=".85"/>
+      <path d="M-40 890 C 220 886 300 806 420 806 C 520 806 540 860 640 860 C 760 860 790 700 920 700
+               C 1050 700 1080 770 1460 740" opacity=".4"/>
+      <circle cx="1120" cy="430" r="4.5" fill="currentColor" stroke="none" opacity=".9"/>
+    </svg>
+    <div class="lwrap">
+      <div>
+        <div class="lmark">
+          <span class="m" data-journeymark="26"></span>
+          <h1>Claude Journey</h1>
+        </div>
+        <p class="ldesc">Claude Journey is a companion for one long goal. It keeps a model of
+          where you are, builds the plan from your numbers, and speaks at the breaks and the
+          landmarks.</p>
+        <div class="lacct">Logged in as you@example.com
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg>
+        </div>
+        <div class="lbtns">
+          <button class="btn-primary" id="startJourneyBtn">Start Journey</button>
+          <button class="btn-ghost" id="learnMoreBtn">Learn more</button>
+        </div>
+        <div class="learn" id="learnPanel">
+          <h3>What it records</h3>
+          <p>Your goal in your words, your race and dates, the running you have actually done, the
+            days you have, and anything you ask to be kept verbatim. Every row in the model shows
+            where it came from, and <b>every row you gave can be corrected</b>. Corrections are kept
+            as revisions.</p>
+          <h3>What it never does</h3>
+          <p>No streaks, badges, scores, levels, or praise for showing up. <b>Nothing bodily is ever a
+            predicate</b> — how a run felt, soreness, sleep: recorded, never a trigger. It may prompt
+            Claude to ask you a question. It never fires an alert.</p>
+          <h3>When Claude speaks unprompted</h3>
+          <p>Two reasons only. Something in the plan has <b>broken</b>, or a <b>landmark</b> has arrived
+            — a personal best in the record, the peak long run, the taper, race week. Both cite the
+            rows they came from. Roughly once a week is a ceiling, not a quota: a week with nothing
+            to say gets nothing. Asking it something is not outreach: ask, and it answers.</p>
+          <h3>What Claude does, and what it never computes</h3>
+          <p>Claude reads your answers into the fields a question needs, words its replies out of figures the
+            plan has already produced, and talks with you about the rest — what a first marathon involves,
+            which races suit one, why a cutback week is there. <b>No figure ever comes from the model</b> — the
+            ladder, the ramps, the cutbacks, the taper and the thresholds are computed in code, and a sentence
+            carrying a number the engine did not produce is thrown away. Where Claude cannot be reached, the
+            reading and the replies fall back to plain parsing and written lines, and the panel says which is
+            running.</p>
+          <h3>Talk, and what gets into the model</h3>
+          <p>Conversation never writes to the journey model. When something you say is a commitment — a race
+            chosen, a date, a constraint — Claude names the <b>row</b> and nothing else. The engine reads the
+            <b>value</b> out of your own words, checks it against that row’s own validator, and shows it as a
+            <b>proposal</b> in the panel with where it came from. It enters the model when you put it in.
+            Anything you say about your body is recorded as written, answered, and never interpreted — and it
+            never becomes a proposal.</p>
+          <h3>When it will not build a plan</h3>
+          <p>If the weeks are too few for the long-run ladder to reach the distance, no plan is
+            generated. You get the numbers that forced it and three options that each do something.</p>
+        </div>
+      </div>
+      <div>
+        <div class="visual" aria-hidden="true">
+          <div class="vtop">
+            <span class="vm" data-journeymark="27"></span>
+            <span class="vt">Journey model</span>
+            <span class="vu">km</span>
+          </div>
+          <div class="vcard">
+            <div class="vh">Goal</div>
+            <div class="vquote">&ldquo;Finish my first marathon without walking.&rdquo;</div>
+            <div class="vnote">Recorded as written &middot; You &middot; 18 Dec</div>
+          </div>
+          <div class="vcard">
+            <div class="vh">The plan</div>
+            <div class="vrow"><span class="vk">Week</span><span class="vv">9 of 18 &middot; build</span><span class="vs">Derived</span></div>
+            <div class="vrow"><span class="vk">Long run</span><span class="vv">19.2 km</span><span class="vs">Ladder</span></div>
+            <div class="vrow"><span class="vk">Peak long run</span><span class="vv">30.4 km &middot; wk 15</span><span class="vs">Rule 2</span></div>
+            <div style="margin-top:11px"><div class="vbar"><i style="width:50%;background:#d97757" id="vbarFill"></i></div></div>
+          </div>
+          <div class="vcard" style="margin-bottom:0">
+            <div class="vh">The plan against the record</div>
+            <svg viewBox="0 0 300 92" style="width:100%;height:auto;display:block;margin:2px 0 4px" fill="none">
+              <line x1="4" y1="78" x2="296" y2="78" stroke="#3b3a37"/>
+              <polygon points="14,56 62,46 110,52 158,32 206,24 254,40 254,58 206,42 158,52 110,72 62,66 14,74"
+                       fill="rgba(183,180,170,.11)"/>
+              <polyline points="14,56 62,46 110,52 158,32 206,24 254,40 290,14" stroke="#b7b4aa"
+                        stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round"/>
+              <polyline points="14,60 62,50 110,58" stroke="#d97757" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="206,30" stroke="#d97757" stroke-width="2"/>
+              <circle cx="14" cy="60" r="4" fill="#d97757" stroke="#232322" stroke-width="2"/>
+              <circle cx="62" cy="50" r="4" fill="#d97757" stroke="#232322" stroke-width="2"/>
+              <circle cx="110" cy="58" r="4" fill="#d97757" stroke="#232322" stroke-width="2"/>
+              <circle cx="158" cy="87" r="2.3" stroke="#6a675f" stroke-width="1"/>
+              <text x="110" y="90" font-size="8.5" fill="#86837b" text-anchor="middle">cut</text>
+            </svg>
+            <div class="vrow"><span class="vk">Band</span><span class="vv">the tolerance, not a target</span><span class="vs">Rule 1</span></div>
+            <div class="vrow"><span class="vk">Gap</span><span class="vv">a week nobody reported</span><span class="vs">Not a zero</span></div>
+          </div>
+        </div>
+        <div class="sample">Illustration &mdash; sample figures</div>
+      </div>
+    </div>
+  </div>
+</div>

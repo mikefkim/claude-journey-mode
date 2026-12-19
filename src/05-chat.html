@@ -1,0 +1,86 @@
+<!-- ── chat + side panel ─────────────────────────────────────────────────── -->
+<style>
+#screen-chat{background:var(--bg)}
+.chatcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.chathead{height:48px;flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:0 16px 0 20px;
+  border-bottom:1px solid transparent}
+.chathead .jm{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.chathead .ctitle{font-size:14.5px;color:var(--text)}
+.chathead .cstate{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.chathead .cstate.live{color:var(--dim);border-color:#4f4a44}
+.chathead .cstate.live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);margin-right:6px;vertical-align:1px}
+.chathead .sp{flex:1}
+.chathead .icobtn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--dim)}
+.chathead .icobtn:hover{background:#333230;color:var(--text)}
+.chathead .icobtn[aria-pressed="true"]{background:#3a3937;color:var(--text)}
+.stream{flex:1;min-height:0;overflow-y:auto;padding:22px 0 10px}
+.streamin{max-width:720px;margin:0 auto;padding:0 28px}
+.msg{display:flex;gap:13px;margin-bottom:21px;animation:fade .32s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg .gut{flex:0 0 19px;padding-top:2px;color:var(--accent)}
+.msg .body{flex:1;min-width:0;font-size:15.2px;line-height:1.66;color:#e9e6de}
+.msg .body p{margin:0 0 11px}
+.msg .body p:last-child{margin-bottom:0}
+.msg .body b{font-weight:500;color:#faf9f5}
+.msg .body em{font-family:var(--serif);font-style:italic;font-size:16px;color:#dedbd1}
+.msg.user{justify-content:flex-end}
+.msg.user .body{flex:0 1 auto;background:#35342f;border-radius:15px;padding:9px 15px;max-width:82%;
+  color:#f2f0e8;white-space:pre-wrap}
+.typing{display:flex;gap:4px;padding:6px 0 2px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#7d7a72;animation:bob 1.05s infinite}
+.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+@keyframes bob{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chip{border:1px solid #4a4844;border-radius:999px;padding:5px 13px;font-size:13.2px;color:var(--dim)}
+.chip:hover{border-color:#75726b;color:var(--text);background:#2f2e2c}
+.chip[aria-pressed="true"]{background:#3f3e3a;border-color:#6d6a63;color:var(--text)}
+.chip.go{border-color:var(--accent);color:#eab49d}
+.chip.go:hover{background:#3a2d27}
+.callout{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:2px 0 11px}
+.callout.break{border-color:var(--break)}
+.callout .ch{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.cites{margin-top:10px;font-size:12.4px;color:var(--mute);line-height:1.55}
+.cites b{font-weight:500;color:var(--dim)}
+.inlinenote{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--mute);margin-top:8px}
+.numbers{border:1px solid var(--line);border-radius:11px;padding:3px 14px;margin:12px 0}
+.numbers .nr{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line-soft);font-size:13.4px}
+.numbers .nr:first-child{border-top:none}
+.numbers .nk{color:var(--mute);flex:1}
+.numbers .nv{color:var(--text);font-variant-numeric:tabular-nums}
+.numbers .nv.bad{color:var(--break)}
+.chat-composer{padding:6px 28px 20px}
+.chat-composer .composer-wrap{max-width:720px;margin:0 auto}
+.chat-composer .composer textarea{min-height:24px}
+.ccue{max-width:720px;margin:9px auto 0;padding:0 4px;font-size:12.3px;color:var(--faint);text-align:center}
+@media (max-width:1180px){#screen-chat ~ * {}}
+</style>
+<div class="screen" id="screen-chat">
+  <div class="chatcol">
+    <header class="chathead">
+      <span class="jm" data-journeymark="21"></span>
+      <span class="ctitle" id="chatTitle">Claude Journey</span>
+      <span class="cstate" id="chatState" hidden></span>
+      <span class="cstate" id="aiState" hidden></span>
+      <span class="sp"></span>
+      <button class="icobtn" id="panelToggle" aria-pressed="true" title="Toggle side panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M14.5 4.5v15"/></svg>
+      </button>
+    </header>
+    <div class="stream" id="stream"><div class="streamin" id="streamin"></div></div>
+    <div class="chat-composer">
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="chatInput" rows="1" placeholder="Reply to Claude&hellip;"></textarea>
+          <div class="crow">
+            <button class="cbtn" title="Add"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <span class="sp"></span>
+            <button class="cbtn" title="Dictate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 10v4M9 7.5v9M12 5v14M15 8.5v7M19 10.5v3"/></svg></button>
+            <button class="cbtn" title="Voice"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+            <button class="send" id="chatSend" title="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="ccue" id="chatCue"></div>
+    </div>
+  </div>
