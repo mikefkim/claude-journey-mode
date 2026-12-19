@@ -9,9 +9,25 @@ A working prototype of **Journey Mode**: Claude keeping you company on one long 
 npm test            # builds, then runs every test suite (Node only, no dependencies)
 ```
 
-`dist/index.html` is one self-contained page. Opened as a file in a browser, it runs on the engine alone, with fixed questions in a fixed order, because the model is reached through the claude.ai artifact runtime (`window.claude.use('sample')`). To get the model-driven conversation, publish the page as a claude.ai artifact with the `sample` capability declared.
+`dist/index.html` is one self-contained page. Opened as a file in a browser, it runs on the engine alone, with fixed questions in a fixed order. To have Claude drive the conversation, connect it to a Claude account as described below.
 
 Fonts (Source Serif 4, Inter) load from `cdn.jsdelivr.net`.
+
+## Connecting a Claude account
+
+The page reaches Claude through the claude.ai artifact runtime (`window.claude.use('sample')`). That only exists when the page is hosted as an artifact in claude.ai, so connecting means hosting your own copy there. No API keys are involved: everyone who opens the artifact signs in with their own Claude account, and their requests count against their own plan's usage limits, not the artifact owner's. Anthropic's help article [What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) covers how artifacts that use Claude work.
+
+**Before you start.** Claude needs the setting that lets it create and edit files, which artifacts depend on. It's called *Code execution and file creation*, or *Create and edit files* in the newer settings layout.
+- Free, Pro, Max and Ultra plans: turn it on in **Settings → Capabilities**.
+- Team and Enterprise plans: it's in **Organization settings → Capabilities**, where an owner can also turn off Claude in artifacts with the *AI-powered artifacts* setting. If that's off, the page stays on the engine.
+
+**Host your own copy.**
+1. Run `./build.sh` to produce `dist/index.html`.
+2. In a chat on claude.ai (web or Claude Desktop), attach `dist/index.html` and ask Claude to create an artifact from it, unchanged, with the `sample` capability declared so the page is allowed to use Claude. For example: *"Create an artifact from this HTML file exactly as it is, and declare the sample capability so it can use Claude."* This is how the prototype was hosted during development. Anthropic's help pages don't describe creating an artifact from an uploaded file as a feature, so if Claude can't do it in your chat, that step is the one to ask about.
+3. Open the artifact, click **Start Journey**, and send your first message. The first time the page tries to use Claude, you'll be asked for permission. Allow it.
+4. Look at the strip at the bottom of the side panel. **Model and engine** means Claude is connected. **Engine only** means the page is running without the model: permission was declined, the capability isn't declared, or Claude isn't available right now. The page works either way.
+
+**Share it.** Artifacts start private to you. To let others use your copy, share it as described in [Publish and share artifacts](https://support.claude.com/en/articles/9547008). Each person who opens it signs in with their own Claude account and is asked for permission the first time. On Team and Enterprise plans, people in your organization can use it without adding cost to you.
 
 ## The three surfaces
 
