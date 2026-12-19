@@ -24,10 +24,9 @@ The page reaches Claude through the claude.ai artifact runtime (`window.claude.u
 **Host your own copy.**
 1. Run `./build.sh` to produce `dist/index.html`.
 2. In a chat on claude.ai (web or Claude Desktop), attach `dist/index.html` and ask Claude to create an artifact from it, unchanged, with the `sample` capability declared so the page is allowed to use Claude. For example: *"Create an artifact from this HTML file exactly as it is, and declare the sample capability so it can use Claude."* This is how the prototype was hosted during development. Anthropic's help pages don't describe creating an artifact from an uploaded file as a feature, so if Claude can't do it in your chat, that step is the one to ask about.
-3. Open the artifact, click **Start Journey**, and send your first message. The first time the page tries to use Claude, you'll be asked for permission. Allow it.
+3. Open the artifact. For best results open it in a new browser window or tab. Click on **Claude Journey** in the Pinned section. Then in the Claude Journey window, click on **Start Journey**, and send your first message. The first time the page tries to use Claude, you'll be asked for permission. Allow it.
 4. Look at the strip at the bottom of the side panel. **Model and engine** means Claude is connected. **Engine only** means the page is running without the model: permission was declined, the capability isn't declared, or Claude isn't available right now. The page works either way.
 
-**Share it.** Artifacts start private to you. To let others use your copy, share it as described in [Publish and share artifacts](https://support.claude.com/en/articles/9547008). Each person who opens it signs in with their own Claude account and is asked for permission the first time. On Team and Enterprise plans, people in your organization can use it without adding cost to you.
 
 ## The three surfaces
 
